@@ -1,0 +1,13 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+    themes: light --default;
+}
+@theme {
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --color-primary: #4f46e5;
+    --color-primary-content: #ffffff;
+    --color-secondary: #7c3aed;
+    --color-secondary-content: #ffffff;
+    --color-accent: #0891b2;
+    --color-accent-content: #ffffff;
+}
