@@ -18,7 +18,7 @@
                     @if($pet->image_url)
                         <img src="{{ $pet->image_src }}"
                              alt="{{ $pet->name }}"
-                             class="absolute inset-0 w-full h-full object-cover"
+                             class="absolute inset-0 w-full h-full object-contain"
                              loading="lazy">
                     @else
                         <div class="text-8xl">🐾</div>

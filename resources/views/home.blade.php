@@ -3,12 +3,12 @@
     {{-- Hero --}}
     <div class="relative bg-gradient-to-br from-primary via-primary to-secondary text-primary-content overflow-hidden">
         <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 25% 25%, white 1px, transparent 1px); background-size: 32px 32px;"></div>
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32">
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
             <div class="max-w-4xl">
                 <span class="inline-block px-4 py-2 rounded-full bg-white/20 backdrop-blur text-base font-semibold mb-8">
                     🐾 {{ \App\Models\Pet::where('status', 'available')->count() }} pets waiting for a home
                 </span>
-                <h1 class="text-6xl sm:text-7xl lg:text-8xl font-bold leading-[1.05] tracking-tight">
+                <h1 class="text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-tight">
                     Find Your Perfect <br>
                     <span class="text-secondary-content/90">Companion</span>
                 </h1>
