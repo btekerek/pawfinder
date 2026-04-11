@@ -53,6 +53,6 @@ class AdoptionApplicationSeeder extends Seeder
         Favorite::create(['user_id' => 4, 'pet_id' => 1]);
         Favorite::create(['user_id' => 4, 'pet_id' => 7]);
         Favorite::create(['user_id' => 2, 'pet_id' => 3]);
-        Favorite::create(['user_id' => 2, 'pet_id' => 10]);
+        Favorite::create(['user_id' => 2, 'pet_id' => 8]);
     }
 }
