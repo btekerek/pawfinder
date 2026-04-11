@@ -1,8 +1,8 @@
 @props(['pet'])
 
 <a href="{{ route('pets.show', $pet) }}"
-   class="group card bg-base-100 shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 overflow-hidden">
-    <figure class="aspect-[4/3] bg-gradient-to-br from-base-200 to-base-300 overflow-hidden relative flex items-center justify-center">
+   class="group card bg-base-100 shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 overflow-hidden flex flex-col h-96">
+    <figure class="flex-grow bg-gradient-to-br from-base-200 to-base-300 overflow-hidden relative flex items-center justify-center">
         @if($pet->image_url)
             <img
                 src="{{ $pet->image_src }}"
@@ -25,7 +25,7 @@
         </div>
     </figure>
 
-    <div class="card-body p-6">
+    <div class="card-body p-4 flex-shrink-0 overflow-hidden">
         <div class="flex items-start justify-between gap-2">
             <h3 class="text-2xl font-bold truncate">{{ $pet->name }}</h3>
             <span class="badge badge-primary badge-outline shrink-0 text-sm">{{ ucfirst($pet->species) }}</span>
