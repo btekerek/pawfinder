@@ -2,7 +2,7 @@
 
 ## Video link
 
-[TEKEREK AHMET BAYBARS(BB2C9F) video] (https://ikelte-my.sharepoint.com/:v:/g/personal/bb2c9f_inf_elte_hu/IQDmOgwl9zo7SbuSjf5JHYycAd8YXwUAbuIfpQwtA27C9KU?e=IS7dZZ&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
+[TEKEREK AHMET BAYBARS(BB2C9F) video] (https://ikelte-my.sharepoint.com/:v:/g/personal/bb2c9f_inf_elte_hu/IQDWOSa7gOVnQbexvsNl-Fv6ASMlkDYG4HM-s03_pLdHJuk?e=INcYNF&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)
 
 ## Statement
 
