@@ -112,6 +112,7 @@ class PetController extends Controller
         $validated['is_vaccinated'] = $request->boolean('is_vaccinated');
         $validated['is_neutered'] = $request->boolean('is_neutered');
         $validated['age'] = Carbon::parse($validated['birth_date'])->age;
+        $validated['user_id'] = auth()->id();
 
         unset($validated['images'], $validated['tags']);
 
