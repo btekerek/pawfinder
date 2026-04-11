@@ -19,3 +19,73 @@
     justify-content: center;
     line-height: 1;
 }
+
+/* ─── Menu button styling ────────────────────────────────────────────────── */
+.menu li > form {
+    width: 100%;
+}
+
+.menu li button {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    padding: 0.5rem 1rem;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    transition: background-color 150ms ease;
+    text-align: left;
+    font-size: inherit;
+    color: inherit;
+}
+
+.menu li button:hover {
+    background-color: hsl(var(--b2));
+}
+
+/* ─── Pointer cursor on all interactive elements ─────────────────────────── */
+a,
+button,
+[role="button"],
+label[for],
+input[type="checkbox"],
+input[type="radio"],
+input[type="submit"],
+input[type="reset"],
+input[type="file"],
+select,
+summary,
+.btn,
+.menu a,
+.tab,
+.badge,
+.swap,
+.modal-toggle {
+    cursor: pointer;
+}
+
+/* ─── Premium input focus styles ─────────────────────────────────────────── */
+.input,
+.textarea,
+.select {
+    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.input:focus,
+.input:focus-within,
+.textarea:focus,
+.select:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow:
+        0 0 0 3px color-mix(in srgb, var(--color-primary) 18%, transparent),
+        inset 0 1px 3px color-mix(in srgb, var(--color-primary) 6%, transparent);
+    background-color: color-mix(in srgb, var(--color-primary) 2%, var(--color-base-100));
+}
+
+.input:focus::placeholder,
+.textarea:focus::placeholder {
+    color: color-mix(in srgb, currentColor 40%, transparent);
+    transition: color 150ms ease;
+}

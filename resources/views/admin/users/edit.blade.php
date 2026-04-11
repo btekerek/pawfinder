@@ -45,12 +45,33 @@
                         <textarea name="bio" rows="3" class="textarea textarea-bordered">{{ old('bio', $user->bio) }}</textarea>
                     </div>
 
+                    <div class="divider my-4"></div>
+
+                    <div class="form-control">
+                        <label class="label"><span class="label-text">New Password (optional)</span></label>
+                        <input type="password" name="password" class="input input-bordered" placeholder="Leave blank to keep current password">
+                        <label class="label"><span class="label-text-alt">Min 8 characters. Only fill to change password.</span></label>
+                    </div>
+
+                    <div class="divider my-4"></div>
+
                     <div class="form-control">
                         <label class="label cursor-pointer justify-start gap-3">
                             <input type="checkbox" name="is_admin" value="1" class="checkbox checkbox-primary"
                                    {{ old('is_admin', $user->is_admin) ? 'checked' : '' }}>
                             <span class="label-text">Administrator</span>
                         </label>
+                    </div>
+
+                    <div class="form-control">
+                        <label class="label cursor-pointer justify-start gap-3">
+                            <input type="checkbox" name="is_suspended" value="1" class="checkbox checkbox-error"
+                                   {{ old('is_suspended', $user->isSuspended()) ? 'checked' : '' }}>
+                            <span class="label-text">Suspend Account</span>
+                        </label>
+                        @if($user->isSuspended())
+                            <p class="text-xs text-error mt-2">Suspended on {{ $user->suspended_at->format('F j, Y \a\t H:i') }}</p>
+                        @endif
                     </div>
                 </div>
             </div>

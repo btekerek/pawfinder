@@ -25,6 +25,15 @@ class AdminUserController extends Controller
         return view('admin.users.index', compact('users'));
     }
 
+    public function show(User $user)
+    {
+        $user->loadCount(['pets', 'adoptionApplications', 'favorites']);
+        $pets = $user->pets()->with('tags')->latest()->get();
+        $applications = $user->adoptionApplications()->with('pet')->latest()->get();
+
+        return view('admin.users.show', compact('user', 'pets', 'applications'));
+    }
+
     public function edit(User $user)
     {
         return view('admin.users.edit', compact('user'));
@@ -37,10 +46,30 @@ class AdminUserController extends Controller
             'email'    => 'required|email|unique:users,email,' . $user->id,
             'phone'    => 'nullable|string|max:30',
             'bio'      => 'nullable|string|max:1000',
+            'password' => 'nullable|string|min:8',
             'is_admin' => 'nullable|boolean',
+            'is_suspended' => 'nullable|boolean',
         ]);
 
         $validated['is_admin'] = $request->boolean('is_admin');
+
+        // Handle password update
+        if ($request->filled('password')) {
+            $validated['password'] = bcrypt($request->password);
+        } else {
+            unset($validated['password']);
+        }
+
+        // Handle suspension
+        if ($request->boolean('is_suspended')) {
+            if (!$user->isSuspended()) {
+                $validated['suspended_at'] = now();
+            }
+        } else {
+            $validated['suspended_at'] = null;
+        }
+
+        unset($validated['is_suspended']);
 
         $user->update($validated);
 

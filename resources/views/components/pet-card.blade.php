@@ -1,4 +1,4 @@
-@props(['pet'])
+@props(['pet', 'eager' => false])
 
 <a href="{{ route('pets.show', $pet) }}"
    class="group card bg-base-100 shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 overflow-hidden">
@@ -8,7 +8,9 @@
                 src="{{ $pet->image_src }}"
                 alt="{{ $pet->name }}"
                 class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
-                loading="lazy"
+                loading="{{ $eager ? 'eager' : 'lazy' }}"
+                fetchpriority="{{ $eager ? 'high' : 'auto' }}"
+                decoding="async"
             >
         @else
             <div class="text-6xl">🐾</div>
@@ -27,7 +29,7 @@
 
     <div class="card-body p-6">
         <div class="flex items-start justify-between gap-2">
-            <h3 class="text-2xl font-bold truncate">{{ $pet->name }}</h3>
+            <h2 class="text-2xl font-bold truncate">{{ $pet->name }}</h2>
             <span class="badge badge-primary badge-outline shrink-0 text-sm">{{ ucfirst($pet->species) }}</span>
         </div>
 

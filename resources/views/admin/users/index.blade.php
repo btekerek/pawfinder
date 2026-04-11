@@ -20,6 +20,7 @@
                         <th>Name</th>
                         <th>Email</th>
                         <th>Role</th>
+                        <th>Status</th>
                         <th>Pets</th>
                         <th>Applications</th>
                         <th>Joined</th>
@@ -28,7 +29,7 @@
                 </thead>
                 <tbody>
                     @foreach($users as $user)
-                        <tr>
+                        <tr class="cursor-pointer hover:bg-base-200 transition-colors" onclick="window.location.href='{{ route('admin.users.show', $user) }}'">
                             <td class="font-medium">{{ $user->name }}</td>
                             <td>{{ $user->email }}</td>
                             <td>
@@ -38,10 +39,17 @@
                                     <span class="badge badge-ghost badge-sm">User</span>
                                 @endif
                             </td>
+                            <td>
+                                @if($user->isSuspended())
+                                    <span class="badge badge-warning badge-sm">Suspended</span>
+                                @else
+                                    <span class="badge badge-success badge-sm">Active</span>
+                                @endif
+                            </td>
                             <td>{{ $user->pets_count }}</td>
                             <td>{{ $user->adoption_applications_count }}</td>
                             <td class="text-base-content/60">{{ $user->created_at->format('M d, Y') }}</td>
-                            <td>
+                            <td onclick="event.stopPropagation()">
                                 <div class="flex gap-1">
                                     <a href="{{ route('admin.users.edit', $user) }}" class="btn btn-ghost btn-xs">Edit</a>
                                     @if($user->id !== auth()->id())

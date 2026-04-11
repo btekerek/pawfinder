@@ -165,14 +165,65 @@
 <div class="card bg-base-100 shadow-sm">
     <div class="card-body">
         <h2 class="card-title text-base">Photo</h2>
-        @if($pet?->image_url)
-        <div class="mb-3">
-            <img src="{{ asset('storage/' . $pet->image_url) }}" alt="{{ $pet->name }}" class="w-32 h-32 object-cover rounded-lg">
-            <p class="text-sm text-base-content/60 mt-1">Current photo. Upload a new one to replace it.</p>
+        <div class="space-y-4" data-pet-image-editor>
+            @if($pet?->image_url)
+            <div>
+                <img src="{{ asset('storage/' . $pet->image_url) }}" alt="{{ $pet->name }}" class="w-32 h-32 object-cover rounded-lg">
+                <p class="text-sm text-base-content/60 mt-1">Current photo. Upload a new one to replace it.</p>
+            </div>
+            @endif
+
+            <div>
+                <input
+                    type="file"
+                    name="image"
+                    accept="image/*"
+                    class="file-input file-input-bordered w-full max-w-md"
+                    data-image-editor-input>
+                <label class="label"><span class="label-text-alt">JPG, PNG, or WebP. Max 2MB.</span></label>
+            </div>
+
+            <div class="hidden space-y-4" data-image-editor-panel>
+                <div class="grid gap-4 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
+                    <div class="space-y-2">
+                        <div
+                            class="relative aspect-[4/3] w-full max-w-xl overflow-hidden rounded-2xl bg-base-200 shadow-inner touch-none select-none cursor-grab"
+                            data-image-editor-frame>
+                            <img
+                                alt="Pet photo preview"
+                                class="pointer-events-none absolute left-0 top-0 max-w-none select-none"
+                                draggable="false"
+                                data-image-editor-preview>
+                        </div>
+                        <p class="text-sm text-base-content/60">Drag the photo to reposition it inside the frame.</p>
+                    </div>
+
+                    <div class="space-y-4 rounded-2xl border border-base-300 bg-base-100 p-4">
+                        <div class="form-control">
+                            <label class="label" for="image_zoom">
+                                <span class="label-text">Zoom</span>
+                                <span class="label-text-alt" data-image-editor-zoom-value>100%</span>
+                            </label>
+                            <input
+                                id="image_zoom"
+                                type="range"
+                                min="100"
+                                max="220"
+                                step="1"
+                                value="100"
+                                class="range range-primary range-sm"
+                                data-image-editor-zoom>
+                        </div>
+
+                        <button type="button" class="btn btn-outline btn-sm w-full" data-image-editor-reset>Reset Position</button>
+
+                        <p class="text-sm text-base-content/70" data-image-editor-status>
+                            Choose a photo to adjust how it fits the listing frame.
+                        </p>
+                    </div>
+                </div>
+            </div>
         </div>
-        @endif
-        <input type="file" name="image" accept="image/*" class="file-input file-input-bordered w-full max-w-md">
-        <label class="label"><span class="label-text-alt">JPG, PNG, or WebP. Max 2MB.</span></label>
     </div>
 </div>
 

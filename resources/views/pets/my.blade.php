@@ -57,8 +57,10 @@
             <div class="mt-8">{{ $pets->links() }}</div>
         @else
             <div class="text-center py-16">
-                <p class="text-lg text-base-content/40">You haven't listed any pets yet.</p>
-                <a href="{{ route('pets.create') }}" class="btn btn-primary mt-4">List Your First Pet</a>
+                <p class="text-lg text-base-content/40">
+                    {{ request('status') === 'adopted' ? "None of your listings have been adopted yet." : "You haven't listed any pets yet." }}
+                </p>
+                <a href="{{ route('pets.create') }}" class="btn btn-primary mt-4">List a Pet</a>
             </div>
         @endif
     </div>

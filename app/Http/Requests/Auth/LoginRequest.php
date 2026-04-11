@@ -49,6 +49,19 @@ class LoginRequest extends FormRequest
             ]);
         }
 
+        // Check if the authenticated user is suspended
+        if (Auth::user()->isSuspended()) {
+            Auth::logout();
+
+            $contactUrl = route('contact.form', [
+                'email' => $this->string('email')->toString(),
+            ]);
+
+            throw ValidationException::withMessages([
+                'email' => 'Your account has been suspended. Please <a href="' . $contactUrl . '" class="underline font-semibold">contact the admin</a> using the contact form.',
+            ]);
+        }
+
         RateLimiter::clear($this->throttleKey());
     }
 

@@ -23,6 +23,12 @@
                 <div class="stat-title">Pending</div>
                 <div class="stat-value text-warning">{{ $stats['pending'] }}</div>
             </div>
+            <div class="stat bg-base-100 rounded-lg shadow-sm">
+                <a href="{{ route('admin.contact.index') }}" class="block">
+                    <div class="stat-title">Unread Messages</div>
+                    <div class="stat-value text-error">{{ $stats['unread_messages'] }}</div>
+                </a>
+            </div>
         </div>
 
         {{-- Quick Actions --}}
@@ -33,6 +39,11 @@
                 <a href="{{ route('admin.pets.index') }}" class="btn btn-sm btn-primary">Manage Pets</a>
                 <a href="{{ route('admin.tags.index') }}" class="btn btn-sm btn-secondary">Manage Tags</a>
                 <a href="{{ route('admin.applications.index') }}" class="btn btn-sm btn-accent">Applications</a>
+                @php $__contactUnread = \App\Models\ContactInquiry::whereNull('read_at')->count(); @endphp
+                <a href="{{ route('admin.contact.index') }}" class="btn btn-sm btn-error">
+                    Messages
+                    @if($__contactUnread) <span class="badge badge-xs ml-1">{{ $__contactUnread }}</span> @endif
+                </a>
             </div>
         </div>
 
@@ -48,7 +59,7 @@
                         <thead><tr><th>Name</th><th>Email</th><th>Role</th></tr></thead>
                         <tbody>
                             @foreach($recentUsers as $user)
-                                <tr>
+                                <tr class="cursor-pointer hover:bg-base-200 transition-colors" onclick="window.location.href='{{ route('admin.users.show', $user) }}'">
                                     <td class="font-medium">{{ $user->name }}</td>
                                     <td class="text-base-content/60">{{ $user->email }}</td>
                                     <td>
@@ -76,7 +87,7 @@
                         <thead><tr><th>Name</th><th>Species</th><th>Owner</th><th>Status</th></tr></thead>
                         <tbody>
                             @foreach($recentPets as $pet)
-                                <tr>
+                                <tr class="cursor-pointer hover:bg-base-200 transition-colors" onclick="window.location.href='{{ route('pets.show', $pet) }}'">
                                     <td class="font-medium">{{ $pet->name }}</td>
                                     <td>{{ ucfirst($pet->species) }}</td>
                                     <td class="text-base-content/60">{{ $pet->user->name }}</td>

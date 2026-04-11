@@ -130,6 +130,13 @@
                             @endif
 
                             @if($pet->user_id !== auth()->id())
+                                <a href="{{ route('chat.start', $pet->user) }}"
+                                   class="btn btn-lg btn-outline">
+                                    💬 Message {{ $pet->user->name }}
+                                </a>
+                            @endif
+
+                            @if($pet->user_id !== auth()->id())
                                 <form method="POST" action="{{ route('favorites.toggle', $pet) }}">
                                     @csrf
                                     <button type="submit" class="btn btn-lg btn-outline w-full {{ $isFavorited ? 'btn-secondary' : '' }}">
@@ -180,4 +187,3 @@
         @endif
     </div>
 </x-layouts.main>
-    

@@ -15,7 +15,7 @@
                     <div role="alert" class="alert alert-error text-sm mb-5">
                         <ul class="list-disc list-inside">
                             @foreach($errors->all() as $error)
-                                <li>{{ $error }}</li>
+                                <li>{!! $error !!}</li>
                             @endforeach
                         </ul>
                     </div>

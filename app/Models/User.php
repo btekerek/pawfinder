@@ -12,7 +12,7 @@ class User extends Authenticatable
     use HasFactory, Notifiable;
 
     protected $fillable = [
-        'name', 'email', 'password', 'phone', 'avatar_url', 'bio', 'is_admin',
+        'name', 'email', 'password', 'phone', 'avatar_url', 'bio', 'is_admin', 'suspended_at',
     ];
 
     protected $hidden = [
@@ -23,6 +23,7 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
+            'suspended_at' => 'datetime',
             'password' => 'hashed',
             'is_admin' => 'boolean',
         ];
@@ -46,5 +47,10 @@ class User extends Authenticatable
     public function favoritePets()
     {
         return $this->belongsToMany(Pet::class, 'favorites')->withPivot('created_at');
+    }
+
+    public function isSuspended(): bool
+    {
+        return $this->suspended_at !== null;
     }
 }

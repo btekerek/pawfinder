@@ -9,10 +9,13 @@ use Illuminate\Support\Facades\Route;
 // Public
 Route::get('/', HomeController::class)->name('home');
 Route::get('/pets', [PetController::class, 'index'])->name('pets.index');
+Route::get('/contact', [\App\Http\Controllers\ContactController::class, 'show'])->name('contact.form');
+Route::post('/contact', [\App\Http\Controllers\ContactController::class, 'store'])->name('contact.store');
 
 // Authenticated
 Route::middleware('auth')->group(function () {
-    // Dashboard
+    // View a sent contact inquiry
+    Route::get('/contact/inquiries/{inquiry}', [\App\Http\Controllers\ContactController::class, 'showInquiry'])->name('contact.inquiry');
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
 
     // Pet CRUD (specific routes BEFORE wildcard)
@@ -47,11 +50,19 @@ Route::middleware('auth')->group(function () {
     Route::patch('/applications/{application}/status', [\App\Http\Controllers\AdoptionApplicationController::class, 'updateStatus'])->name('applications.updateStatus');
     Route::get('/pets/{pet}/apply', [\App\Http\Controllers\AdoptionApplicationController::class, 'create'])->name('applications.create');
     Route::post('/pets/{pet}/apply', [\App\Http\Controllers\AdoptionApplicationController::class, 'store'])->name('applications.store');
+    // Chat
+    Route::get('/chat', [\App\Http\Controllers\ChatController::class, 'index'])->name('chat.index');
+    Route::get('/chat/start/{user}', [\App\Http\Controllers\ChatController::class, 'start'])->name('chat.start');
+    Route::get('/chat/{conversation}/poll', [\App\Http\Controllers\ChatController::class, 'poll'])->name('chat.poll');
+    Route::get('/chat/{conversation}', [\App\Http\Controllers\ChatController::class, 'show'])->name('chat.show');
+    Route::post('/chat/{conversation}', [\App\Http\Controllers\ChatController::class, 'store'])->name('chat.store');
+
     // Admin
     Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
         Route::get('/', \App\Http\Controllers\Admin\AdminDashboardController::class)->name('dashboard');
 
         Route::get('/users', [\App\Http\Controllers\Admin\AdminUserController::class, 'index'])->name('users.index');
+        Route::get('/users/{user}', [\App\Http\Controllers\Admin\AdminUserController::class, 'show'])->name('users.show');
         Route::get('/users/{user}/edit', [\App\Http\Controllers\Admin\AdminUserController::class, 'edit'])->name('users.edit');
         Route::put('/users/{user}', [\App\Http\Controllers\Admin\AdminUserController::class, 'update'])->name('users.update');
         Route::delete('/users/{user}', [\App\Http\Controllers\Admin\AdminUserController::class, 'destroy'])->name('users.destroy');
@@ -65,6 +76,10 @@ Route::middleware('auth')->group(function () {
         Route::delete('/tags/{tag}', [\App\Http\Controllers\Admin\AdminTagController::class, 'destroy'])->name('tags.destroy');
 
         Route::get('/applications', [\App\Http\Controllers\Admin\AdminApplicationController::class, 'index'])->name('applications.index');
+
+        Route::get('/contact', [\App\Http\Controllers\Admin\AdminContactController::class, 'index'])->name('contact.index');
+        Route::get('/contact/{inquiry}', [\App\Http\Controllers\Admin\AdminContactController::class, 'show'])->name('contact.show');
+        Route::delete('/contact/{inquiry}', [\App\Http\Controllers\Admin\AdminContactController::class, 'destroy'])->name('contact.destroy');
     });
 
     // Profile (Breeze)
