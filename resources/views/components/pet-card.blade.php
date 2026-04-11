@@ -1,17 +1,47 @@
-@props(['pet', 'eager' => false])
+@props(['pet', 'eager' => false, 'imageFrameClass' => 'aspect-[3/5]'])
 
-<a href="{{ route('pets.show', $pet) }}"
-   class="group card bg-base-100 shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 overflow-hidden">
-    <figure class="aspect-[3/5] bg-gradient-to-br from-base-200 to-base-300 overflow-hidden relative flex items-center justify-center">
-        @if($pet->image_url)
+@php
+    $cardImageSources = [];
+    if ($pet->relationLoaded('images') && $pet->images->isNotEmpty()) {
+        foreach ($pet->images as $image) {
+            $cardImageSources[] = str_starts_with($image->path, 'pets/')
+                ? asset('storage/' . $image->path)
+                : asset('images/' . ltrim($image->path, '/'));
+        }
+    } elseif ($pet->image_src) {
+        $cardImageSources[] = $pet->image_src;
+    }
+@endphp
+
+<div class="group card bg-base-100 shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 overflow-hidden relative">
+    <a href="{{ route('pets.show', $pet) }}" class="absolute inset-0 z-10" aria-label="View {{ $pet->name }} details"></a>
+    <figure class="{{ $imageFrameClass }} bg-gradient-to-br from-base-200 to-base-300 overflow-hidden relative flex items-center justify-center">
+        @if(count($cardImageSources))
             <img
-                src="{{ $pet->image_src }}"
+                src="{{ $cardImageSources[0] }}"
+                data-images='@json($cardImageSources)'
+                data-index="0"
                 alt="{{ $pet->name }}"
-                class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
+                class="pet-card-main-image w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
                 loading="{{ $eager ? 'eager' : 'lazy' }}"
                 fetchpriority="{{ $eager ? 'high' : 'auto' }}"
                 decoding="async"
             >
+
+            @if(count($cardImageSources) > 1)
+                <button type="button"
+                        class="absolute left-2 top-1/2 -translate-y-1/2 z-20 btn btn-circle btn-xs btn-neutral/80"
+                        onclick="event.preventDefault(); event.stopPropagation(); window.pawfinderCycleCardImage(this, -1);"
+                        aria-label="Previous photo">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <button type="button"
+                        class="absolute right-2 top-1/2 -translate-y-1/2 z-20 btn btn-circle btn-xs btn-neutral/80"
+                        onclick="event.preventDefault(); event.stopPropagation(); window.pawfinderCycleCardImage(this, 1);"
+                        aria-label="Next photo">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+            @endif
         @else
             <div class="text-6xl">🐾</div>
         @endif
@@ -55,4 +85,33 @@
             </p>
         @endif
     </div>
-</a>
+</div>
+
+@once
+    <script>
+    (function () {
+        if (window.pawfinderCycleCardImage) return;
+        window.pawfinderCycleCardImage = function (btn, direction) {
+            var figure = btn.closest('figure');
+            if (!figure) return;
+            var img = figure.querySelector('.pet-card-main-image');
+            if (!img) return;
+
+            var sources = [];
+            try {
+                sources = JSON.parse(img.dataset.images || '[]');
+            } catch (e) {
+                sources = [];
+            }
+            if (!sources.length) return;
+
+            var index = parseInt(img.dataset.index || '0', 10);
+            if (Number.isNaN(index)) index = 0;
+            index = (index + direction + sources.length) % sources.length;
+
+            img.src = sources[index];
+            img.dataset.index = String(index);
+        };
+    })();
+    </script>
+@endonce

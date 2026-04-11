@@ -8,13 +8,15 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
                 </svg>
             </a>
-            <div class="w-10 h-10 bg-primary/20 text-primary rounded-full flex items-center justify-center font-bold text-sm">
-                {{ strtoupper(substr($other->name, 0, 2)) }}
-            </div>
-            <div>
-                <p class="font-semibold">{{ $other->name }}</p>
-                <p class="text-xs text-base-content/50">{{ $other->email }}</p>
-            </div>
+            <a href="{{ route('users.show', $other) }}" class="flex items-center gap-3 rounded-lg p-1 -m-1 hover:bg-base-200/60 transition-colors">
+                <div class="w-10 h-10 bg-primary/20 text-primary rounded-full flex items-center justify-center font-bold text-sm">
+                    {{ strtoupper(substr($other->name, 0, 2)) }}
+                </div>
+                <div>
+                    <p class="font-semibold">{{ $other->name }}</p>
+                    <p class="text-xs text-base-content/50">{{ $other->email }}</p>
+                </div>
+            </a>
         </div>
 
         {{-- Messages --}}

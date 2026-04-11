@@ -24,7 +24,7 @@
                 <div class="stat-value text-warning">{{ $stats['pending'] }}</div>
             </div>
             <div class="stat bg-base-100 rounded-lg shadow-sm">
-                <a href="{{ route('admin.contact.index') }}" class="block">
+                <a href="{{ route('chat.index') }}" class="block">
                     <div class="stat-title">Unread Messages</div>
                     <div class="stat-value text-error">{{ $stats['unread_messages'] }}</div>
                 </a>
@@ -39,10 +39,15 @@
                 <a href="{{ route('admin.pets.index') }}" class="btn btn-sm btn-primary">Manage Pets</a>
                 <a href="{{ route('admin.tags.index') }}" class="btn btn-sm btn-secondary">Manage Tags</a>
                 <a href="{{ route('admin.applications.index') }}" class="btn btn-sm btn-accent">Applications</a>
-                @php $__contactUnread = \App\Models\ContactInquiry::whereNull('read_at')->count(); @endphp
-                <a href="{{ route('admin.contact.index') }}" class="btn btn-sm btn-error">
+                @php
+                    $__chatUnread = \App\Models\Message::where('sender_id','!=',auth()->id())
+                        ->whereNull('read_at')
+                        ->whereHas('conversation', fn($q) => $q->where('user1_id',auth()->id())->orWhere('user2_id',auth()->id()))
+                        ->count();
+                @endphp
+                <a href="{{ route('chat.index') }}" class="btn btn-sm btn-error">
                     Messages
-                    @if($__contactUnread) <span class="badge badge-xs ml-1">{{ $__contactUnread }}</span> @endif
+                    @if($__chatUnread) <span class="badge badge-xs ml-1">{{ $__chatUnread }}</span> @endif
                 </a>
             </div>
         </div>

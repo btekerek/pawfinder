@@ -14,6 +14,7 @@ class UserSeeder extends Seeder
         User::create([
             'name' => 'Admin User',
             'email' => 'admin@pawfinder.com',
+            'email_verified_at' => now(),
             'password' => Hash::make('password'),
             'phone' => '+36 30 111 2222',
             'bio' => 'PawFinder platform administrator.',
@@ -24,6 +25,7 @@ class UserSeeder extends Seeder
         User::create([
             'name' => 'Anna Kovács',
             'email' => 'anna@example.com',
+            'email_verified_at' => now(),
             'password' => Hash::make('password'),
             'phone' => '+36 20 333 4444',
             'bio' => 'Animal lover and volunteer at the local shelter.',
@@ -33,6 +35,7 @@ class UserSeeder extends Seeder
         User::create([
             'name' => 'Peter Nagy',
             'email' => 'peter@example.com',
+            'email_verified_at' => now(),
             'password' => Hash::make('password'),
             'phone' => '+36 70 555 6666',
             'bio' => 'Looking to adopt my first dog!',
@@ -42,6 +45,7 @@ class UserSeeder extends Seeder
         User::create([
             'name' => 'Emma Tóth',
             'email' => 'emma@example.com',
+            'email_verified_at' => now(),
             'password' => Hash::make('password'),
             'phone' => '+36 30 777 8888',
             'bio' => 'Cat rescue enthusiast from Budapest.',

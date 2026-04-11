@@ -20,18 +20,21 @@
         @if($pets->count() > 0)
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 @foreach($pets as $pet)
-                    <div class="card bg-base-100 shadow-sm">
+                    <div class="card bg-base-100 shadow-sm hover:shadow-md transition relative overflow-hidden">
+                        <a href="{{ route('pets.show', $pet) }}"
+                           class="absolute inset-0 z-10"
+                           aria-label="View {{ $pet->name }} details"></a>
                         <figure class="h-64 bg-base-200">
                             <img
-                                src="{{ $pet->image_src }}"
+                                src="{{ $pet->image_thumb_src }}"
                                 alt="{{ $pet->name }}"
                                 class="w-full h-full object-cover"
                                 loading="lazy"
                             >
                         </figure>
-                        <div class="card-body p-4">
+                        <div class="card-body p-4 relative z-20">
                             <div class="flex items-center justify-between">
-                                <a href="{{ route('pets.show', $pet) }}" class="card-title text-base hover:text-primary">{{ $pet->name }}</a>
+                                <span class="card-title text-base group-hover:text-primary">{{ $pet->name }}</span>
                                 @if($pet->status === 'available')
                                     <span class="badge badge-sm bg-emerald-50 text-emerald-700 border-emerald-200">Available</span>
                                 @elseif($pet->status === 'pending')
@@ -41,7 +44,7 @@
                                 @endif
                             </div>
                             <p class="text-sm text-base-content/60">{{ $pet->breed ?? ucfirst($pet->species) }}</p>
-                            <div class="card-actions justify-end mt-3">
+                            <div class="card-actions justify-end mt-3 relative z-30">
                                 <a href="{{ route('pets.edit', $pet) }}" class="btn btn-outline btn-sm">Edit</a>
                                 <form method="POST" action="{{ route('pets.destroy', $pet) }}"
                                       onsubmit="return confirm('Are you sure you want to delete {{ $pet->name }}?')">

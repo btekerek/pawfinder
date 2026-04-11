@@ -5,7 +5,9 @@
         <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
             <div>
                 <p class="text-sm text-base-content/60 uppercase tracking-wide font-medium">Dashboard</p>
-                <h1 class="text-4xl font-bold tracking-tight mt-1">Welcome back, {{ explode(' ', auth()->user()->name)[0] }} 👋</h1>
+                <h1 class="text-4xl font-bold tracking-tight mt-1">
+                    {{ $greeting === 'welcome' ? 'Welcome' : 'Welcome back' }}, {{ explode(' ', auth()->user()->name)[0] }} 👋
+                </h1>
                 <p class="text-base-content/60 mt-2">Here's what's happening with your listings today.</p>
             </div>
             <a href="{{ route('pets.create') }}" class="btn btn-lg btn-primary shadow-md">
@@ -66,9 +68,13 @@
                 @if($recentPets->count() > 0)
                     <div class="space-y-3">
                         @foreach($recentPets as $pet)
-                            <div class="flex items-center gap-4 p-3 rounded-xl hover:bg-base-200/50 transition-colors">
+                            <div class="flex items-center gap-4 p-3 rounded-xl hover:bg-base-200/50 transition-colors cursor-pointer"
+                                 role="link"
+                                 tabindex="0"
+                                 onclick="window.location.href='{{ route('pets.show', $pet) }}'"
+                                 onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); window.location.href='{{ route('pets.show', $pet) }}'; }">
                                 <div class="w-16 h-16 bg-base-200 rounded-xl flex items-center justify-center flex-shrink-0 overflow-hidden">
-                                    <img src="{{ $pet->image_src }}" class="w-full h-full object-cover" loading="lazy">
+                                    <img src="{{ $pet->image_thumb_src }}" class="w-full h-full object-cover" loading="lazy">
                                 </div>
                                 <div class="flex-1 min-w-0">
                                     <a href="{{ route('pets.show', $pet) }}" class="font-semibold hover:text-primary truncate block">{{ $pet->name }}</a>
@@ -81,7 +87,7 @@
                                 @else
                                     <span class="badge bg-slate-100 text-slate-600 border-slate-200">Adopted</span>
                                 @endif
-                                <a href="{{ route('pets.edit', $pet) }}" class="btn btn-ghost btn-sm">Edit</a>
+                                <a href="{{ route('pets.edit', $pet) }}" class="btn btn-ghost btn-sm" onclick="event.stopPropagation();">Edit</a>
                             </div>
                         @endforeach
                     </div>

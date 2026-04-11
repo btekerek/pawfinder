@@ -35,12 +35,12 @@
                                         <li><a href="{{ route('admin.pets.index') }}">Manage Pets</a></li>
                                         <li><a href="{{ route('admin.tags.index') }}">Manage Tags</a></li>
                                         <li><a href="{{ route('admin.applications.index') }}">Manage Applications</a></li>
-                                        <li><a href="{{ route('admin.contact.index') }}">Contact Messages</a></li>
                                     </ul>
                                 </details>
                             </li>
                         @else
                             <li><a href="{{ route('dashboard') }}" class="text-lg {{ request()->routeIs('dashboard') ? 'active' : '' }}">Dashboard</a></li>
+                            <li><a href="{{ route('pets.my') }}" class="text-lg {{ request()->routeIs('pets.my') ? 'active' : '' }}">My Listings</a></li>
                         @endif
                         <li><a href="{{ route('favorites.index') }}" class="text-lg {{ request()->routeIs('favorites.*') ? 'active' : '' }}">Favorites</a></li>
                         @php
@@ -53,9 +53,6 @@
                             </a>
                         </li>
                     @endauth
-                    @if(!auth()->check() || (auth()->check() && !auth()->user()->is_admin))
-                    <li><a href="{{ route('contact.form') }}" class="text-lg {{ request()->routeIs('contact.form') ? 'active' : '' }}">Contact</a></li>
-                    @endif
                 </ul>
             </div>
             <a href="{{ route('home') }}" class="btn btn-ghost text-3xl font-bold text-primary px-2">
@@ -69,21 +66,19 @@
                 <li><a href="{{ route('pets.index') }}" class="text-lg {{ request()->routeIs('pets.index') || request()->routeIs('pets.show') ? 'active' : '' }}">Pets</a></li>
                 @auth
                     @if(auth()->user()->is_admin)
-                        <li>
-                            <details>
-                                <summary class="text-lg {{ request()->routeIs('admin.*') ? 'active' : '' }}">Dashboard</summary>
-                                <ul class="p-2 bg-base-100 rounded-box shadow-lg z-20 min-w-56">
-                                    <li><a href="{{ route('admin.dashboard') }}">Overview</a></li>
-                                    <li><a href="{{ route('admin.users.index') }}">Manage Users</a></li>
-                                    <li><a href="{{ route('admin.pets.index') }}">Manage Pets</a></li>
-                                    <li><a href="{{ route('admin.tags.index') }}">Manage Tags</a></li>
-                                    <li><a href="{{ route('admin.applications.index') }}">Manage Applications</a></li>
-                                    <li><a href="{{ route('admin.contact.index') }}">Contact Messages</a></li>
-                                </ul>
-                            </details>
+                        <li class="relative group">
+                            <a href="{{ route('admin.dashboard') }}" class="text-lg {{ request()->routeIs('admin.*') ? 'active' : '' }}">Dashboard</a>
+                            <ul class="absolute left-0 top-full mt-2 p-2 bg-base-100 rounded-box shadow-lg z-20 min-w-56 hidden group-hover:block">
+                                <li><a href="{{ route('admin.dashboard') }}">Overview</a></li>
+                                <li><a href="{{ route('admin.users.index') }}">Manage Users</a></li>
+                                <li><a href="{{ route('admin.pets.index') }}">Manage Pets</a></li>
+                                <li><a href="{{ route('admin.tags.index') }}">Manage Tags</a></li>
+                                <li><a href="{{ route('admin.applications.index') }}">Manage Applications</a></li>
+                            </ul>
                         </li>
                     @else
                         <li><a href="{{ route('dashboard') }}" class="text-lg {{ request()->routeIs('dashboard') ? 'active' : '' }}">Dashboard</a></li>
+                        <li><a href="{{ route('pets.my') }}" class="text-lg {{ request()->routeIs('pets.my') ? 'active' : '' }}">My Listings</a></li>
                     @endif
                     <li><a href="{{ route('favorites.index') }}" class="text-lg {{ request()->routeIs('favorites.*') ? 'active' : '' }}">Favorites</a></li>
                     <li>
@@ -96,15 +91,11 @@
                         </a>
                     </li>
                 @endauth
-                @if(!auth()->check() || (auth()->check() && !auth()->user()->is_admin))
-                <li><a href="{{ route('contact.form') }}" class="text-lg {{ request()->routeIs('contact.form') ? 'active' : '' }}">Contact</a></li>
-                @endif
             </ul>
         </div>
 
         <div class="navbar-end gap-3">
             @auth
-                <a href="{{ route('pets.create') }}" class="btn btn-primary btn-md lg:btn-lg">+ List a Pet</a>
                 <div class="dropdown dropdown-end">
                     <div tabindex="0" role="button" class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-base-200 transition-colors cursor-pointer">
                         <div class="w-12 h-12 bg-primary text-primary-content rounded-full flex items-center justify-center text-base font-bold" style="line-height: 1;">
@@ -115,6 +106,7 @@
                     <ul tabindex="0" class="menu menu-lg dropdown-content bg-base-100 rounded-box z-10 mt-3 w-56 p-3 shadow-xl">
                         <li class="menu-title text-lg">{{ auth()->user()->name }}</li>
                         <li><a href="{{ auth()->user()->is_admin ? route('admin.dashboard') : route('dashboard') }}" class="w-full text-base">Dashboard</a></li>
+                        <li><a href="{{ route('profile.edit') }}" class="w-full text-base">Profile</a></li>
                         <li><a href="{{ route('pets.my') }}" class="w-full text-base">My Pets</a></li>
                         <li><a href="{{ route('applications.my') }}" class="w-full text-base">My Applications</a></li>
                         <li><a href="{{ route('applications.received') }}" class="w-full text-base">Received Applications</a></li>
@@ -128,14 +120,12 @@
                                 @if($__chatUnread) <span class="badge badge-primary badge-xs">{{ $__chatUnread }}</span> @endif
                             </a>
                         </li>
-                        @if(!auth()->user()->is_admin)
-                        <li><a href="{{ route('contact.form') }}" class="w-full text-base">Contact Admin</a></li>
-                        @endif
+                        <li><a href="{{ route('contact.form') }}" class="w-full text-base">Contact Support</a></li>
                         <div class="divider my-2"></div>
-                        <li>
-                            <form method="POST" action="{{ route('logout') }}" class="w-full">
+                        <li class="cursor-pointer" onclick="this.querySelector('form').requestSubmit()">
+                            <form method="POST" action="{{ route('logout') }}" class="w-full m-0">
                                 @csrf
-                                <button type="submit" class="w-full h-full px-0 py-0 text-left text-base hover:bg-base-100">Logout</button>
+                                <button type="submit" class="block w-full text-left text-base px-4 py-2 rounded-lg hover:bg-base-200 transition-colors" onclick="event.stopPropagation()">Logout</button>
                             </form>
                         </li>
                     </ul>
@@ -181,6 +171,9 @@
     <footer class="footer footer-center bg-base-100 text-base-content p-6 mt-8 border-t border-base-300">
         <aside>
             <p class="text-sm text-base-content/60">© {{ date('Y') }} PawFinder. All rights reserved.</p>
+            <p class="text-sm">
+                <a href="{{ route('contact.form') }}" class="link link-primary">Contact Support</a>
+            </p>
         </aside>
     </footer>
 

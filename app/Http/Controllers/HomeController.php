@@ -9,6 +9,7 @@ class HomeController extends Controller
     public function __invoke()
     {
         $featuredPets = Pet::with('tags')
+            ->with('images')
             ->where('status', 'available')
             ->latest()
             ->take(6)

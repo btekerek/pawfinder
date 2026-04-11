@@ -9,11 +9,12 @@ use Illuminate\Support\Facades\Route;
 // Public
 Route::get('/', HomeController::class)->name('home');
 Route::get('/pets', [PetController::class, 'index'])->name('pets.index');
+Route::get('/users/{user}', [\App\Http\Controllers\UserProfileController::class, 'show'])->name('users.show');
 Route::get('/contact', [\App\Http\Controllers\ContactController::class, 'show'])->name('contact.form');
 Route::post('/contact', [\App\Http\Controllers\ContactController::class, 'store'])->name('contact.store');
 
 // Authenticated
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'verified'])->group(function () {
     // View a sent contact inquiry
     Route::get('/contact/inquiries/{inquiry}', [\App\Http\Controllers\ContactController::class, 'showInquiry'])->name('contact.inquiry');
     Route::get('/dashboard', DashboardController::class)->name('dashboard');
@@ -39,7 +40,7 @@ Route::middleware('auth')->group(function () {
     })->name('favorites.toggle');
 
     Route::get('/favorites', function () {
-        $pets = auth()->user()->favoritePets()->with('tags')->paginate(12);
+        $pets = auth()->user()->favoritePets()->with(['tags', 'images'])->paginate(12);
         return view('favorites.index', compact('pets'));
     })->name('favorites.index');
 
@@ -76,10 +77,6 @@ Route::middleware('auth')->group(function () {
         Route::delete('/tags/{tag}', [\App\Http\Controllers\Admin\AdminTagController::class, 'destroy'])->name('tags.destroy');
 
         Route::get('/applications', [\App\Http\Controllers\Admin\AdminApplicationController::class, 'index'])->name('applications.index');
-
-        Route::get('/contact', [\App\Http\Controllers\Admin\AdminContactController::class, 'index'])->name('contact.index');
-        Route::get('/contact/{inquiry}', [\App\Http\Controllers\Admin\AdminContactController::class, 'show'])->name('contact.show');
-        Route::delete('/contact/{inquiry}', [\App\Http\Controllers\Admin\AdminContactController::class, 'destroy'])->name('contact.destroy');
     });
 
     // Profile (Breeze)

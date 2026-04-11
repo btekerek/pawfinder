@@ -21,7 +21,7 @@
                                 <td>
                                     <div class="flex items-center gap-3">
                                         <div class="w-10 h-10 bg-base-200 rounded-lg overflow-hidden flex-shrink-0">
-                                            <img src="{{ $app->pet->image_src }}" class="w-full h-full object-cover" loading="lazy">
+                                            <img src="{{ $app->pet->image_thumb_src }}" class="w-full h-full object-cover" loading="lazy">
                                         </div>
                                         <div>
                                             <a href="{{ route('pets.show', $app->pet) }}" class="font-semibold hover:text-primary">{{ $app->pet->name }}</a>

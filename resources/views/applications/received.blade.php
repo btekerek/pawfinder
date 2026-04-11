@@ -10,7 +10,7 @@
                         <div class="flex flex-wrap items-start justify-between gap-4">
                             <div class="flex items-center gap-4">
                                 <div class="w-14 h-14 bg-base-200 rounded-lg overflow-hidden flex-shrink-0">
-                                    <img src="{{ $app->pet->image_src }}" class="w-full h-full object-cover" loading="lazy">
+                                    <img src="{{ $app->pet->image_thumb_src }}" class="w-full h-full object-cover" loading="lazy">
                                 </div>
                                 <div>
                                     <p class="font-semibold">{{ $app->user->name }} <span class="font-normal text-base-content/60">wants to adopt</span> {{ $app->pet->name }}</p>

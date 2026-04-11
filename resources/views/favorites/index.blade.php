@@ -6,7 +6,7 @@
         @if($pets->count() > 0)
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 @foreach($pets as $pet)
-                    <x-pet-card :pet="$pet" :eager="$loop->first" />
+                    <x-pet-card :pet="$pet" :eager="$loop->first" image-frame-class="aspect-[4/3]" />
                 @endforeach
             </div>
             <div class="mt-8">{{ $pets->links() }}</div>

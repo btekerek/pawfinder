@@ -32,8 +32,10 @@ class FetchPetImages extends Command
                 $response = Http::withoutVerifying()->timeout(15)->get($imageUrl);
 
                 if ($response->successful() && str_starts_with($response->header('Content-Type'), 'image')) {
-                    $filename = 'pets/' . $pet->id . '_' . strtolower($pet->name) . '.jpg';
+                    $safeName = preg_replace('/[^a-z0-9]+/', '_', strtolower($pet->name));
+                    $filename = 'pets/' . $pet->id . '_' . trim($safeName, '_') . '.jpg';
                     Storage::disk('public')->put($filename, $response->body());
+                    $this->generateStorageThumbnail($filename);
                     $pet->update(['image_url' => $filename]);
                     $this->info("  ✓ Saved: {$filename}");
                 } else {
@@ -109,5 +111,82 @@ class FetchPetImages extends Command
         $slug = preg_replace('/\s+/', '-', $slug);
 
         return $slug ?: null;
+    }
+
+    private function generateStorageThumbnail(string $imagePath): void
+    {
+        $sourcePath = Storage::disk('public')->path($imagePath);
+        if (!is_file($sourcePath)) {
+            return;
+        }
+
+        $thumbDir = Storage::disk('public')->path('pets/thumbs');
+        if (!is_dir($thumbDir)) {
+            mkdir($thumbDir, 0755, true);
+        }
+
+        $thumbPath = $thumbDir . DIRECTORY_SEPARATOR . pathinfo($imagePath, PATHINFO_FILENAME) . '.webp';
+
+        if (class_exists('Imagick')) {
+            try {
+                $image = new \Imagick($sourcePath);
+                $image->setImageOrientation(\Imagick::ORIENTATION_TOPLEFT);
+                $image->thumbnailImage(900, 0, true);
+                $image->setImageFormat('webp');
+                $image->setImageCompressionQuality(82);
+                $image->writeImage($thumbPath);
+                $image->clear();
+                $image->destroy();
+                return;
+            } catch (\Throwable) {
+                // Fall through to GD backend.
+            }
+        }
+
+        if (!function_exists('imagecreatefromjpeg') || !function_exists('imagewebp')) {
+            return;
+        }
+
+        $info = @getimagesize($sourcePath);
+        if (!$info || empty($info['mime'])) {
+            return;
+        }
+
+        $createFrom = match ($info['mime']) {
+            'image/jpeg' => 'imagecreatefromjpeg',
+            'image/png' => 'imagecreatefrompng',
+            'image/webp' => 'imagecreatefromwebp',
+            default => null,
+        };
+
+        if (!$createFrom || !function_exists($createFrom)) {
+            return;
+        }
+
+        $sourceImage = @$createFrom($sourcePath);
+        if (!$sourceImage) {
+            return;
+        }
+
+        $srcWidth = imagesx($sourceImage);
+        $srcHeight = imagesy($sourceImage);
+        if ($srcWidth <= 0 || $srcHeight <= 0) {
+            imagedestroy($sourceImage);
+            return;
+        }
+
+        $targetWidth = min(900, $srcWidth);
+        $targetHeight = (int) round(($srcHeight / $srcWidth) * $targetWidth);
+
+        $thumbImage = imagecreatetruecolor($targetWidth, $targetHeight);
+        imagealphablending($thumbImage, false);
+        imagesavealpha($thumbImage, true);
+
+        imagecopyresampled($thumbImage, $sourceImage, 0, 0, 0, 0, $targetWidth, $targetHeight, $srcWidth, $srcHeight);
+
+        imagewebp($thumbImage, $thumbPath, 82);
+
+        imagedestroy($thumbImage);
+        imagedestroy($sourceImage);
     }
 }

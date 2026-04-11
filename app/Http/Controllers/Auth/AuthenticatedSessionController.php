@@ -28,6 +28,19 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
+        if (!$request->user()->hasVerifiedEmail()) {
+            $request->user()->sendEmailVerificationNotification();
+
+            Auth::guard('web')->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            return redirect()->route('login')
+                ->withErrors(['email' => 'Please verify your email before logging in. We sent you a new verification link.']);
+        }
+
+        $request->session()->put('auth_greeting', 'welcome_back');
+
         return redirect()->intended(route('dashboard', absolute: false));
     }
 

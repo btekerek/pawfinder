@@ -34,7 +34,7 @@
                     id="password"
                     name="password"
                     type="password"
-                    class="mt-1 block w-3/4"
+                    class="mt-2 block w-full rounded-xl px-4 py-3"
                     placeholder="{{ __('Password') }}"
                 />
 
