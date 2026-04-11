@@ -12,6 +12,12 @@ class PetSeeder extends Seeder
     {
         $tags = Tag::all();
 
+        // Image URLs for pets
+        $dogImages = ['dog1.jpg', 'dog2.jpg', 'dog3.jpg', 'dog4.jpg', 'dog5.jpg'];
+        $catImages = ['cat1.jpg', 'cat2.jpg', 'cat3.jpg'];
+        $dogIndex = 0;
+        $catIndex = 0;
+
         $pets = [
             [
                 'user_id' => 2,
@@ -199,8 +205,17 @@ class PetSeeder extends Seeder
             $tagNames = $petData['tags'];
             unset($petData['tags']);
 
-            // Don't set image_url — let all pets use the default placeholder
-            // which will display a clean paw emoji in the UI.
+            // Assign actual pet images based on species
+            if ($petData['species'] === 'dog') {
+                $petData['image_url'] = $dogImages[$dogIndex % count($dogImages)];
+                $dogIndex++;
+            } elseif ($petData['species'] === 'cat') {
+                $petData['image_url'] = $catImages[$catIndex % count($catImages)];
+                $catIndex++;
+            } else {
+                // For other species, use no image (will show paw emoji)
+                $petData['image_url'] = null;
+            }
 
             $pet = Pet::create($petData);
 

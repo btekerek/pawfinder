@@ -62,37 +62,14 @@ class Pet extends Model
     }
 
     /**
-     * Returns a fully-qualified <img src> value, whether the image is
-     * an external URL (e.g. seeded from an image service) or a local upload.
+     * Get the full image URL for the pet.
      */
-    public function getImageSrcAttribute(): string
+    public function getImageSrcAttribute(): ?string
     {
-        $url = $this->image_url;
-
-        if ($url && (str_starts_with($url, 'http://') || str_starts_with($url, 'https://'))) {
-            return $url;
+        if (!$this->image_url) {
+            return null;
         }
 
-        return asset($this->image_path);
-    }
-
-    public function getImagePathAttribute(): string
-    {
-        if ($this->image_url) {
-            return 'storage/' . ltrim($this->image_url, '/');
-        }
-
-        $species = strtolower($this->species ?? 'other');
-
-        $map = [
-            'dog'     => 'images/placeholders/dog.jpg',
-            'cat'     => 'images/placeholders/cat.jpg',
-            'rabbit'  => 'images/placeholders/rabbit.jpg',
-            'bird'    => 'images/placeholders/bird.jpg',
-            'reptile' => 'images/placeholders/reptile.jpg',
-            'other'   => 'images/placeholders/pet.jpg',
-        ];
-
-        return $map[$species] ?? $map['other'];
+        return asset('images/' . $this->image_url);
     }
 }
