@@ -140,7 +140,7 @@
 
                             @if($pet->user_id === auth()->id())
                                 <a href="{{ route('pets.edit', $pet) }}" class="btn btn-lg btn-outline">
-                                    ✎ Edit Listing
+                                    Edit Listing
                                 </a>
                             @endif
                         @else
@@ -180,3 +180,4 @@
         @endif
     </div>
 </x-layouts.main>
+    

@@ -11,3 +11,11 @@
     --color-accent: #0891b2;
     --color-accent-content: #ffffff;
 }
+
+/* Center content in avatar placeholders */
+.avatar.placeholder > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
