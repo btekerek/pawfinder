@@ -50,10 +50,8 @@
                 <a href="{{ route('pets.create') }}" class="btn btn-primary btn-md lg:btn-lg">+ List a Pet</a>
                 <div class="dropdown dropdown-end">
                     <div tabindex="0" role="button" class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-base-200 transition-colors cursor-pointer">
-                        <div class="w-10 h-10 flex items-center justify-center">
-                            <div class="w-8 h-8 bg-primary text-primary-content rounded-full flex items-center justify-center text-xs font-bold">
-                                {{ strtoupper(substr(auth()->user()->name, 0, 2)) }}
-                            </div>
+                        <div class="w-12 h-12 bg-primary text-primary-content rounded-full flex items-center justify-center text-sm font-bold">
+                            {{ strtoupper(substr(auth()->user()->name, 0, 2)) }}
                         </div>
                         <span class="text-sm font-medium hidden sm:inline">{{ auth()->user()->name }}</span>
                     </div>
