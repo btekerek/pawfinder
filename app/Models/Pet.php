@@ -13,17 +13,31 @@ class Pet extends Model
     use HasFactory;
 
     protected $fillable = [
-        'user_id', 'name', 'species', 'breed', 'age', 'gender', 'size',
-        'color', 'weight', 'description', 'image_url', 'is_vaccinated',
-        'is_neutered', 'status', 'location',
+        'user_id',
+        'name',
+        'species',
+        'breed',
+        'age',
+        'gender',
+        'size',
+        'color',
+        'weight',
+        'description',
+        'image_url',
+        'is_vaccinated',
+        'is_neutered',
+        'status',
+        'location',
+        'birth_date',
     ];
 
     protected function casts(): array
     {
         return [
+            'birth_date'    => 'date',
             'is_vaccinated' => 'boolean',
-            'is_neutered' => 'boolean',
-            'weight' => 'decimal:2',
+            'is_neutered'   => 'boolean',
+            'weight'        => 'decimal:2',
         ];
     }
 
@@ -45,6 +59,21 @@ class Pet extends Model
     public function favoritedBy(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'favorites');
+    }
+
+    /**
+     * Returns a fully-qualified <img src> value, whether the image is
+     * an external URL (e.g. seeded from an image service) or a local upload.
+     */
+    public function getImageSrcAttribute(): string
+    {
+        $url = $this->image_url;
+
+        if ($url && (str_starts_with($url, 'http://') || str_starts_with($url, 'https://'))) {
+            return $url;
+        }
+
+        return asset($this->image_path);
     }
 
     public function getImagePathAttribute(): string

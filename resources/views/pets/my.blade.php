@@ -23,7 +23,7 @@
                     <div class="card bg-base-100 shadow-sm">
                         <figure class="h-64 bg-base-200">
                             <img
-                                src="{{ asset($pet->image_path) }}"
+                                src="{{ $pet->image_src }}"
                                 alt="{{ $pet->name }}"
                                 class="w-full h-full object-cover"
                                 loading="lazy"

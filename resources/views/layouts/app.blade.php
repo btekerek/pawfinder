@@ -12,72 +12,75 @@
 <body class="min-h-screen flex flex-col bg-base-200 font-sans">
 
     {{-- Navbar --}}
-    <div class="navbar bg-base-100 shadow-sm px-4 lg:px-8">
+    <div class="navbar bg-base-100 shadow-md px-4 lg:px-8 py-4">
         <div class="navbar-start">
             <div class="dropdown">
-                <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <div tabindex="0" role="button" class="btn btn-ghost btn-lg lg:hidden">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" />
                     </svg>
                 </div>
-                <ul tabindex="0" class="menu menu-sm dropdown-content bg-base-100 rounded-box z-10 mt-3 w-56 p-2 shadow">
-                    <li><a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">Home</a></li>
-                    <li><a href="{{ route('pets.index') }}" class="{{ request()->routeIs('pets.index') || request()->routeIs('pets.show') ? 'active' : '' }}">Pets</a></li>
+                <ul tabindex="0" class="menu menu-lg dropdown-content bg-base-100 rounded-box z-10 mt-3 w-56 p-3 shadow-xl">
+                    <li><a href="{{ route('home') }}" class="text-lg {{ request()->routeIs('home') ? 'active' : '' }}">Home</a></li>
+                    <li><a href="{{ route('pets.index') }}" class="text-lg {{ request()->routeIs('pets.index') || request()->routeIs('pets.show') ? 'active' : '' }}">Pets</a></li>
                     @auth
-                        <li><a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">Dashboard</a></li>
-                        <li><a href="{{ route('favorites.index') }}" class="{{ request()->routeIs('favorites.*') ? 'active' : '' }}">Favorites</a></li>
+                        <li><a href="{{ route('dashboard') }}" class="text-lg {{ request()->routeIs('dashboard') ? 'active' : '' }}">Dashboard</a></li>
+                        <li><a href="{{ route('favorites.index') }}" class="text-lg {{ request()->routeIs('favorites.*') ? 'active' : '' }}">Favorites</a></li>
                     @endauth
                 </ul>
             </div>
-            <a href="{{ route('home') }}" class="btn btn-ghost text-xl text-primary">
+            <a href="{{ route('home') }}" class="btn btn-ghost text-3xl font-bold text-primary px-2">
                 🐾 PawFinder
             </a>
         </div>
 
         <div class="navbar-center hidden lg:flex">
-            <ul class="menu menu-horizontal px-1 gap-1">
-                <li><a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'active' : '' }}">Home</a></li>
-                <li><a href="{{ route('pets.index') }}" class="{{ request()->routeIs('pets.index') || request()->routeIs('pets.show') ? 'active' : '' }}">Pets</a></li>
+            <ul class="menu menu-horizontal px-1 gap-2">
+                <li><a href="{{ route('home') }}" class="text-lg {{ request()->routeIs('home') ? 'active' : '' }}">Home</a></li>
+                <li><a href="{{ route('pets.index') }}" class="text-lg {{ request()->routeIs('pets.index') || request()->routeIs('pets.show') ? 'active' : '' }}">Pets</a></li>
                 @auth
-                    <li><a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'active' : '' }}">Dashboard</a></li>
-                    <li><a href="{{ route('favorites.index') }}" class="{{ request()->routeIs('favorites.*') ? 'active' : '' }}">Favorites</a></li>
+                    <li><a href="{{ route('dashboard') }}" class="text-lg {{ request()->routeIs('dashboard') ? 'active' : '' }}">Dashboard</a></li>
+                    <li><a href="{{ route('favorites.index') }}" class="text-lg {{ request()->routeIs('favorites.*') ? 'active' : '' }}">Favorites</a></li>
                 @endauth
             </ul>
         </div>
 
-        <div class="navbar-end gap-2">
+        <div class="navbar-end gap-3">
             @auth
-                <a href="{{ route('pets.create') }}" class="btn btn-primary btn-sm">+ List a Pet</a>
+                <a href="{{ route('pets.create') }}" class="btn btn-primary btn-md lg:btn-lg">+ List a Pet</a>
                 <div class="dropdown dropdown-end">
-                    <div tabindex="0" role="button" class="btn btn-ghost btn-circle avatar placeholder">
-                        <div class="bg-primary text-primary-content w-10 rounded-full">
-                            <span>{{ strtoupper(substr(auth()->user()->name, 0, 2)) }}</span>
+                    <div tabindex="0" role="button" class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-base-200 transition-colors cursor-pointer">
+                        <div class="w-10 h-10 flex items-center justify-center">
+                            <div class="w-8 h-8 bg-primary text-primary-content rounded-full flex items-center justify-center text-xs font-bold">
+                                {{ strtoupper(substr(auth()->user()->name, 0, 2)) }}
+                            </div>
                         </div>
+                        <span class="text-sm font-medium hidden sm:inline">{{ auth()->user()->name }}</span>
                     </div>
-                    <ul tabindex="0" class="menu menu-sm dropdown-content bg-base-100 rounded-box z-10 mt-3 w-56 p-2 shadow">
-                        <li class="menu-title">{{ auth()->user()->name }}</li>
-                        <li><a href="{{ route('dashboard') }}">Dashboard</a></li>
-                        <li><a href="{{ route('pets.my') }}">My Pets</a></li>
-                        <li><a href="{{ route('applications.my') }}">My Applications</a></li>
-                        <li><a href="{{ route('applications.received') }}">Received Applications</a></li>
-                        <li><a href="{{ route('favorites.index') }}">Favorites</a></li>
+                    <ul tabindex="0" class="menu menu-lg dropdown-content bg-base-100 rounded-box z-10 mt-3 w-56 p-3 shadow-xl">
+                        <li class="menu-title text-lg">{{ auth()->user()->name }}</li>
+                        <li><a href="{{ route('dashboard') }}" class="text-base">Dashboard</a></li>
+                        <li><a href="{{ route('pets.my') }}" class="text-base">My Pets</a></li>
+                        <li><a href="{{ route('applications.my') }}" class="text-base">My Applications</a></li>
+                        <li><a href="{{ route('applications.received') }}" class="text-base">Received Applications</a></li>
+                        <li><a href="{{ route('favorites.index') }}" class="text-base">Favorites</a></li>
                         @if(auth()->user()->is_admin)
-                            <li class="menu-title mt-2">Admin</li>
-                            <li><a href="{{ route('admin.dashboard') }}">Admin Panel</a></li>
+                            <li class="menu-title text-lg mt-2">Admin</li>
+                            <li><a href="{{ route('admin.dashboard') }}" class="text-base">Admin Panel</a></li>
                         @endif
-                        <div class="divider my-0"></div>
+                        <div class="divider my-2"></div>
                         <li>
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
-                                <button type="submit" class="w-full text-left">Logout</button>
+                                <button type="submit" class="w-full text-left text-base">Logout</button>
                             </form>
                         </li>
                     </ul>
                 </div>
             @else
-                <a href="{{ route('login') }}" class="btn btn-ghost btn-sm">Log in</a>
+                <a href="{{ route('login') }}" class="btn btn-ghost btn-md lg:btn-lg text-base">Log in</a>
                 @if(Route::has('register'))
-                    <a href="{{ route('register') }}" class="btn btn-primary btn-sm">Sign up</a>
+                    <a href="{{ route('register') }}" class="btn btn-primary btn-md lg:btn-lg">Sign up</a>
                 @endif
             @endauth
         </div>

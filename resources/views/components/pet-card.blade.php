@@ -1,34 +1,56 @@
 @props(['pet'])
 
-<a href="{{ route('pets.show', $pet) }}" class="card bg-base-100 shadow-sm hover:shadow-md transition-shadow">
-    <figure class="h-64 bg-base-200 overflow-hidden">
-        <img
-            src="{{ asset($pet->image_path) }}"
-            alt="{{ $pet->name }}"
-            class="w-full h-full object-cover"
-            loading="lazy"
-        >
-    </figure>
-    <div class="card-body p-4">
-        <div class="flex items-center justify-between">
-            <h3 class="card-title text-base">{{ $pet->name }}</h3>
+<a href="{{ route('pets.show', $pet) }}"
+   class="group card bg-base-100 shadow-md hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 overflow-hidden">
+    <figure class="aspect-[4/3] bg-gradient-to-br from-base-200 to-base-300 overflow-hidden relative flex items-center justify-center">
+        @if($pet->image_url)
+            <img
+                src="{{ $pet->image_src }}"
+                alt="{{ $pet->name }}"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+            >
+        @else
+            <div class="text-6xl">🐾</div>
+        @endif
+        {{-- Status pill --}}
+        <div class="absolute top-3 left-3">
             @if($pet->status === 'available')
-                <span class="badge badge-sm bg-emerald-50 text-emerald-700 border-emerald-200">Available</span>
+                <span class="badge bg-emerald-500 text-white border-0 font-medium shadow">● Available</span>
             @elseif($pet->status === 'pending')
-                <span class="badge badge-sm bg-amber-50 text-amber-700 border-amber-200">Pending</span>
+                <span class="badge bg-amber-500 text-white border-0 font-medium shadow">● Pending</span>
             @else
-                <span class="badge badge-sm bg-slate-100 text-slate-600 border-slate-200">Adopted</span>
+                <span class="badge bg-slate-700 text-white border-0 font-medium shadow">● Adopted</span>
             @endif
         </div>
-        <p class="text-sm text-base-content/60">
-            {{ $pet->breed ?? ucfirst($pet->species) }} · {{ $pet->age ? $pet->age . ' yr' . ($pet->age > 1 ? 's' : '') : 'Unknown age' }} · {{ ucfirst($pet->gender) }}
+    </figure>
+
+    <div class="card-body p-6">
+        <div class="flex items-start justify-between gap-2">
+            <h3 class="text-2xl font-bold truncate">{{ $pet->name }}</h3>
+            <span class="badge badge-primary badge-outline shrink-0 text-sm">{{ ucfirst($pet->species) }}</span>
+        </div>
+
+        <p class="text-base text-base-content/70 mt-2">
+            {{ $pet->breed ?? ucfirst($pet->species) }}
+            @if($pet->age) · {{ $pet->age }} yr{{ $pet->age > 1 ? 's' : '' }} @endif
+            · {{ ucfirst($pet->gender) }}
         </p>
-        <div class="flex flex-wrap gap-1 mt-1">
-            <span class="badge badge-outline badge-sm">{{ ucfirst($pet->species) }}</span>
-            <span class="badge badge-outline badge-sm">{{ ucfirst(str_replace('_', ' ', $pet->size)) }}</span>
+
+        <div class="flex flex-wrap gap-2 mt-3">
+            <span class="badge badge-ghost">{{ ucfirst(str_replace('_', ' ', $pet->size)) }}</span>
             @if($pet->is_vaccinated)
-                <span class="badge badge-outline badge-sm badge-success">Vaccinated</span>
+                <span class="badge bg-emerald-50 text-emerald-700 border-emerald-200">✓ Vaccinated</span>
+            @endif
+            @if($pet->is_neutered)
+                <span class="badge bg-emerald-50 text-emerald-700 border-emerald-200">✓ Neutered</span>
             @endif
         </div>
+
+        @if($pet->location)
+            <p class="text-sm text-base-content/60 mt-3 flex items-center gap-1">
+                📍 {{ $pet->location }}
+            </p>
+        @endif
     </div>
 </a>

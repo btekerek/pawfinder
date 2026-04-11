@@ -18,7 +18,7 @@ class PetController extends Controller
             $search = $request->search;
             $query->where(function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
-                  ->orWhere('breed', 'like', "%{$search}%");
+                    ->orWhere('breed', 'like', "%{$search}%");
             });
         }
 
@@ -91,6 +91,7 @@ class PetController extends Controller
             'species'        => 'required|in:dog,cat,rabbit,bird,reptile,other',
             'breed'          => 'nullable|string|max:255',
             'age'            => 'nullable|integer|min:0|max:30',
+            'birth_date' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:1990-01-01', 'before_or_equal:today'],
             'gender'         => 'required|in:male,female',
             'size'           => 'required|in:small,medium,large,extra_large',
             'color'          => 'nullable|string|max:255',
@@ -148,6 +149,7 @@ class PetController extends Controller
             'species'        => 'required|in:dog,cat,rabbit,bird,reptile,other',
             'breed'          => 'nullable|string|max:255',
             'age'            => 'nullable|integer|min:0|max:30',
+            'birth_date' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:1990-01-01', 'before_or_equal:today'],
             'gender'         => 'required|in:male,female',
             'size'           => 'required|in:small,medium,large,extra_large',
             'color'          => 'nullable|string|max:255',

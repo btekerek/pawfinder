@@ -5,7 +5,7 @@
         <div class="flex items-center gap-4 bg-base-100 rounded-lg p-4 shadow-sm mb-6">
             <div class="w-20 h-20 bg-base-200 rounded-lg flex-shrink-0 overflow-hidden">
                 @if($pet->image_url)
-                    <img src="{{ asset($pet->image_path) }}" alt="{{ $pet->name }}" class="w-full h-full object-cover" loading="lazy">
+                    <img src="{{ $pet->image_src }}" alt="{{ $pet->name }}" class="w-full h-full object-cover" loading="lazy">
                 @else
                     <div class="flex items-center justify-center w-full h-full"><span class="text-3xl">🐾</span></div>
                 @endif

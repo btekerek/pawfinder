@@ -33,7 +33,7 @@
                 <h2 class="card-title text-base">Pet</h2>
                 <div class="flex items-center gap-4">
                     <div class="w-16 h-16 bg-base-200 rounded-lg overflow-hidden flex-shrink-0">
-                        <img src="{{ asset($application->pet->image_path) }}" class="w-full h-full object-cover" loading="lazy">
+                        <img src="{{ $application->pet->image_src }}" class="w-full h-full object-cover" loading="lazy">
                     </div>
                     <div>
                         <a href="{{ route('pets.show', $application->pet) }}" class="font-semibold hover:text-primary">{{ $application->pet->name }}</a>
