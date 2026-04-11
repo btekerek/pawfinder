@@ -12,11 +12,18 @@ class PetSeeder extends Seeder
     {
         $tags = Tag::all();
 
-        // Image URLs for pets
-        $dogImages = ['dog1.jpg', 'dog2.jpg', 'dog3.jpg', 'dog4.jpg', 'dog5.jpg'];
-        $catImages = ['cat1.jpg', 'cat2.jpg', 'cat3.jpg'];
-        $dogIndex = 0;
-        $catIndex = 0;
+        // Breed-to-image mapping. Only pets with matching breeds get assigned images.
+        // Other pets must have images uploaded by users.
+        $breedToImage = [
+            'Golden Retriever' => 'golden.jpg',
+            'Beagle' => 'beagle.jpg',
+            'Labrador Retriever' => 'labrador.jpg',
+            'Siamese' => 'siamese.jpg',
+            'Australian Shepherd' => 'australian-shepherd.jpg',
+            'Border Collie' => 'border-collie.jpg',
+            'Husky' => 'husky.jpg',
+            'Pomeranian' => 'pomeranian.jpg',
+        ];
 
         $pets = [
             [
@@ -110,24 +117,6 @@ class PetSeeder extends Seeder
                 'tags' => ['Playful', 'Energetic', 'Puppy/Kitten', 'Good with dogs'],
             ],
             [
-                'user_id' => 4,
-                'name' => 'Coco',
-                'species' => 'rabbit',
-                'breed' => 'Rabbit',
-                'age' => 1,
-                'birth_date' => now()->subYears(1)->subMonths(rand(0, 11))->toDateString(),
-                'gender' => 'female',
-                'size' => 'small',
-                'color' => 'Brown',
-                'weight' => 1.8,
-                'description' => 'Coco is a sweet little Holland Lop rabbit. She is gentle and loves being held. Great pet for families or first-time owners.',
-                'is_vaccinated' => true,
-                'is_neutered' => true,
-                'status' => 'available',
-                'location' => 'Pécs',
-                'tags' => ['Calm', 'Friendly', 'Good with kids', 'Indoor only'],
-            ],
-            [
                 'user_id' => 2,
                 'name' => 'Kiwi',
                 'species' => 'bird',
@@ -205,15 +194,11 @@ class PetSeeder extends Seeder
             $tagNames = $petData['tags'];
             unset($petData['tags']);
 
-            // Assign actual pet images based on species
-            if ($petData['species'] === 'dog') {
-                $petData['image_url'] = $dogImages[$dogIndex % count($dogImages)];
-                $dogIndex++;
-            } elseif ($petData['species'] === 'cat') {
-                $petData['image_url'] = $catImages[$catIndex % count($catImages)];
-                $catIndex++;
+            // Assign images only if breed matches an available image file.
+            // Users must upload images for breeds without a match.
+            if (isset($breedToImage[$petData['breed']])) {
+                $petData['image_url'] = $breedToImage[$petData['breed']];
             } else {
-                // For other species, use no image (will show paw emoji)
                 $petData['image_url'] = null;
             }
 
@@ -224,3 +209,4 @@ class PetSeeder extends Seeder
         }
     }
 }
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  
